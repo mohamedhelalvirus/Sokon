@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#211913">
+<title>سُكون | رواية صغيرة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+:root{
+  --ink:#34271f; --muted:#806b59; --paper:#f3e8d2; --paper2:#eadcc2;
+  --gold:#a88750; --dark:#211913; --wine:#542e2a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 15%,#49372b 0,#211913 60%,#120e0b 100%);color:var(--ink)}
+body{font-family:"Noto Naskh Arabic",serif;display:flex;align-items:center;justify-content:center;padding:22px 14px;overflow-x:hidden}
+button{font:inherit}
+.app{width:min(100%,850px);display:flex;flex-direction:column;align-items:center;gap:18px}
+.topline{width:100%;display:flex;justify-content:space-between;align-items:center;color:#d5c2a2;font-size:13px;letter-spacing:.04em}
+.brand{font-family:Amiri,serif;font-size:20px;color:#e8d5b4}
+.stage{width:100%;min-height:min(720px,calc(100svh - 150px));display:flex;justify-content:center;align-items:stretch;perspective:none}
+.page{
+  width:min(100%,620px);min-height:590px;position:relative;overflow:hidden;
+  background:
+   radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.28),transparent 70%),
+   repeating-linear-gradient(0deg,rgba(110,79,48,.025) 0,rgba(110,79,48,.025) 1px,transparent 1px,transparent 4px),
+   linear-gradient(135deg,#f8efdE,#eee0c6 55%,#f5ead5);
+  border:1px solid rgba(177,143,91,.65);border-radius:3px;
+  box-shadow:0 22px 65px rgba(0,0,0,.48),inset 0 0 0 8px rgba(166,131,79,.10),inset 0 0 45px rgba(91,61,34,.12);
+  padding:clamp(28px,6vw,58px) clamp(25px,7vw,66px) 48px;
+  display:flex;flex-direction:column;animation:arrive .42s ease both;
+}
+.page:before,.page:after{content:"";position:absolute;pointer-events:none;inset:14px;border:1px solid rgba(151,116,66,.25)}
+.page:after{inset:20px;border-color:rgba(151,116,66,.13)}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.cover{justify-content:center;text-align:center;background:
+ radial-gradient(ellipse at center,rgba(255,255,255,.25),transparent 58%),
+ repeating-linear-gradient(90deg,rgba(112,81,48,.025) 0,rgba(112,81,48,.025) 1px,transparent 1px,transparent 5px),
+ linear-gradient(145deg,#e9d9bd,#f4e8d1 48%,#e6d4b7)}
+.cover .ornament{color:var(--gold);font-family:Amiri,serif;font-size:27px;letter-spacing:.3em;margin-bottom:30px}
+.cover h1{font-family:Amiri,serif;font-size:clamp(58px,12vw,88px);font-weight:700;line-height:1.1;margin:0;color:#4b3428;text-shadow:0 1px #fff8e9}
+.cover .subtitle{font-size:17px;color:#80684e;margin:18px 0 0}
+.cover .rule{width:110px;height:1px;background:var(--gold);margin:28px auto}
+.cover .author{font-family:Amiri,serif;font-size:23px;color:#634a36}
+.cover .dedication{position:absolute;bottom:52px;left:0;right:0;font-family:Amiri,serif;color:#927955;font-size:20px}
+.cover .quote{max-width:390px;margin:0 auto;color:#725b46;font-family:Amiri,serif;font-size:20px;line-height:1.9}
+.cover .small-label{font-size:12px;color:#9b815e;letter-spacing:.12em;margin-top:22px}
+.chapter-head{display:flex;align-items:center;gap:12px;margin-bottom:26px;color:#96784c}
+.chapter-head:before,.chapter-head:after{content:"";height:1px;background:rgba(157,122,72,.45);flex:1}
+.chapter-number{font-size:13px;white-space:nowrap}
+h2{font-family:Amiri,serif;font-size:clamp(27px,5vw,36px);line-height:1.5;text-align:center;color:#4b3428;font-weight:700;margin:0 0 30px}
+.message{font-size:clamp(19px,3vw,23px);line-height:2.15;color:#3c2e25;text-align:justify;white-space:pre-wrap;flex:1}
+.message .heart{color:#8c3935}
+.page-footer{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:12px;border-top:1px solid rgba(157,122,72,.25);color:#9a8060;font-size:13px}
+.end-page{text-align:center;justify-content:center}
+.end-page .closing{font-family:Amiri,serif;font-size:clamp(26px,5vw,36px);line-height:2;color:#543b2c;margin:25px 0}
+.end-page .signature{color:#927955;font-family:Amiri,serif;font-size:21px}
+.controls{width:min(100%,620px);display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e5d3b4}
+.control-btn{border:1px solid rgba(205,174,126,.45);background:rgba(244,229,202,.08);color:#f0dfc1;padding:10px 20px;border-radius:2px;cursor:pointer;transition:.2s}
+.control-btn:hover:not(:disabled){background:rgba(244,229,202,.18);border-color:#d3b17c}
+.control-btn:disabled{opacity:.3;cursor:not-allowed}
+.progress{font-size:13px;color:#c4ae8c;white-space:nowrap}
+.hint{color:#a99272;font-size:12px;text-align:center;margin-top:-5px}
+@media(max-width:600px){
+ body{padding:12px 10px}.app{gap:13px}.stage{min-height:calc(100svh - 145px)}
+ .page{min-height:calc(100svh - 155px);padding:35px 25px 34px}
+ .page:before{inset:9px}.page:after{inset:14px}
+ .message{font-size:19px;line-height:2}
+ .cover .dedication{bottom:37px}
+ .control-btn{padding:9px 14px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="topline"><span class="brand">سُكون</span><span>حكاية صغيرة من القلب</span></div>
+  <section class="stage" aria-live="polite">
+    <article class="page cover" id="page">
+      <div class="ornament">✧ ❧ ✧</div>
+      <div class="small-label">رواية صغيرة</div>
+      <h1>سُكون</h1>
+      <div class="rule"></div>
+      <p class="quote">«ونا تعبانه مش عارفه ليه بحسك هتروح حتى لو عارفه انك نايم أو فى درس»</p>
+      <p class="subtitle">إلى صغيرتي</p>
+      <div class="author">كتكوتك حبيبك</div>
+      <div class="dedication">بعض الحكايات مكانها القلب</div>
+    </article>
+  </section>
+  <nav class="controls" aria-label="التنقل بين صفحات الرواية">
+    <button class="control-btn" id="prev" disabled>السابق</button>
+    <span class="progress" id="progress">الغلاف</span>
+    <button class="control-btn" id="next">ابدئي الحكاية</button>
+  </nav>
+  <div class="hint">يمكنكِ استخدام أزرار التنقل أو السحب يمينًا ويسارًا</div>
+</main>
+<script>
+const chapters = [
+ {title:"حين علقت كلماتك في ذهني",text:"بنوتتي نتي قولتيلي الجمله دي و اتبروزت ف دماغي من امبارح قولت لازم اطمنك و اعبرلك بطريقتنا المميزه ❤️"},
+ {title:"خوفٌ لا يشبه الغياب",text:"بصي ي عيوني نتي لما بتبقى تعبانه بتحسي بكده علشان خاطر ده اكتر وقت محتاجاني فيه ف بتبقى خايفه اروح علشان نا مصدر دعمك و امانك حاليا وبتبقى حاسه بقلق انني اروح علشان مش عايزه تفقدي الجزء ده يارب اكون صح ❤️"},
+ {title:"حتى حين أنشغل",text:"بصى ي عيوني بصي ي عيون كتكوتك و ي عيون حبيبك مش اوعى تفكري ان انشغالي ف الحياه سواء شغال نايم ف درس ايا كان زي م يكون ده مش معناه انني ناسيكي ي عيوني او مش بفكر فيكي ومش علشان مشغول يبقا ناسيكي وهتسحل و اروح منك لا ي عيوني حابب افكرك حاجه من اول يوم ونا اقولك عمري م ابعد عنك و الحاجه اللي تفرقني بيكي هيا حاجه مش هينفع اقولها علشان تزعلي مني لما اقولها (الم**) ف ي عيوني من اول يوم ل اخر نفس فيا ونا ثابت على مبدئي ي عيون كتكوتك ❤️"},
+ {title:"صغيرتي التي تشبهني",text:"بصى ي عيوني الموضوع ب النسبالي مش زي كل الناس معاكي يعني يعني اي يعني بالنسبالي مش اهتمام ولا حب ولا ده كله لا دا اكبر من ده كله بكتير بنوتتي الصغيره اللي نا معلمها واللي بقت نسخه مني اللي لو بعدت عنها ثانيه بتخاف حتى لو واثقه فيا بس عايزاني دايما جنبها بنوتتي الثغنونه اللي بحبها ودايما شاغله بالي ف نص كل حاجه بذاكر بفكر هي كويسه ولا لا شغال بفكر حتى ونا باكل طيب يا ترا بنوتتي بتاكل زي ف مش معنى انني مشغول بحاجه يبقى نتي مش ف بالي لا ي عيوني والله د نتي مش بتفارقي بالي بنتي الصغيره يعني بذمتك في حد يقدر يسيب بنته خايفه ❤️"},
+ {title:"حين يعود الأب من العمل",text:"دايما ي عيوني ف بالي ونتي عارفه حبيبك لما يبقا عايز يعلمك حاجه بيقنعك بأمثله يعني مثلا ي عيوني بابا وهو رايح الشغل ونتي صغيره كنتي ممكن تبقى خايفه وتعيطي كتير وفاكراه مشى بس هو راح الشغل واكيد اكيد راجع وبيجي يلاعبك وتفرحي كتير ف عمره م يبعد عنك علشان ده بابا اهو نا ي عيوني الموضوع ب النسبالي كده مهما يحصل هتلاقيني كده دايما سند ليكي ودعم ليكي ف تعبك قبل فرحك ودايما لما تتعبي تقوليلي تعبانه وحاسه ب اي ونا معاكي ي نور عيني لحد م تبقى كويسه ❤️"},
+ {title:"كتكوتك في كل الأوقات",text:"كون انك بتقولي كده ي عيوني هعتبر ان دي رساله علشان اطمنك وان انتي محتاجه تتطمني وبس ي عيوني بحبك خالص والله دايما جنبك اخوكي مره ابوكي مره حبيبك مره صاحبك مره كتكوتك الف مره نا عارف نتي بتحبي الكتاكيت حسبي الله ومالو ثغنونتي وتعمل اللي هي عايزاه ❤️"},
+ {title:"ما بين القلب والدعاء",text:"بحبك خالص ي عيوني يعني شوفي برغم كل حاجه ومش بنتكلم كتير الا اننا مع بعض ودعم لبعض عمرها م كانت بالكلام ي روح قلبي دايما معاكي بروحي وقلبي مش بتفارقي ب دعايا ف الصلاه و اي قرار باخده ف علاقتنا بيبقا رقم واحد ب النسبالي مصلحتك حتى لو ده هيجي علينا ف حاجه معينه مصلحتك اهم حاجه ب النسبالي بحبك خالث امووواححح ❤️"},
+ {title:"وأخيرًا عاد سكون",text:"الاخيره واخيرا ي عيوني متخافيش ولو وقت خوفتي ارجعي هنا حبيت اعملهاك بطريقه تحبيها وتعلق معاكي وزي م قولتلك لو كنتي ف يوم خايفه من بعاد بابا وهو رايح الشغل تخيلي بقا لما بابا بيجي من الشغل بتفرحي ازاي ولما بقا يبقا جايبلك حاجه حلوه اهو اعتبري دي بابا جه ودي الحاجه الحلوه ي روح الروح❤️"}
+];
+const page=document.getElementById('page'),prev=document.getElementById('prev'),next=document.getElementById('next'),progress=document.getElementById('progress');
+let index=-1;
+function render(){
+ page.className='page';
+ if(index===-1){
+  page.classList.add('cover');
+  page.innerHTML='<div class="ornament">✧ ❧ ✧</div><div class="small-label">رواية صغيرة</div><h1>سُكون</h1><div class="rule"></div><p class="quote">«ونا تعبانه مش عارفه ليه بحسك هتروح حتى لو عارفه انك نايم أو فى درس»</p><p class="subtitle">إلى صغيرتي</p><div class="author">كتكوتك حبيبك</div><div class="dedication">بعض الحكايات مكانها القلب</div>';
+  progress.textContent='الغلاف';next.textContent='ابدئي الحكاية';prev.disabled=true;
+ }else if(index<chapters.length){
+  const c=chapters[index];
+  page.innerHTML=`<div class="chapter-head"><span class="chapter-number">الفصل ${['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن'][index]}</span></div><h2>${c.title}</h2><div class="message"></div><div class="page-footer"><span>سُكون</span><span>${index+1} / ${chapters.length}</span></div>`;
+  page.querySelector('.message').textContent=c.text;
+  progress.textContent=`الفصل ${index+1} من ${chapters.length}`;next.textContent=index===chapters.length-1?'الخاتمة':'التالي';prev.disabled=false;
+ }else{
+  page.classList.add('end-page');
+  page.innerHTML='<div class="ornament">✧ ❧ ✧</div><div class="small-label">إلى صغيرتي</div><div class="closing">بعض الكتب بنقرأها علشان نعرف الحكاية،<br>والكتاب ده اتكتب علشان يفضل معاكي<br>كل ما تنسي إنك مش لوحدك.</div><div class="signature">كتكوتك حبيبك ❤️</div><div class="page-footer"><span>سُكون</span><span>النهاية</span></div>';
+  progress.textContent='النهاية';next.textContent='الغلاف';prev.disabled=false;
+ }
+}
+function forward(){if(index===chapters.length){index=-1}else if(index<chapters.length){index++}render()}
+function backward(){if(index> -1)index--;render()}
+next.addEventListener('click',forward);prev.addEventListener('click',backward);
+let startX=null;
+page.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});
+page.addEventListener('touchend',e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55){dx<0?forward():backward()}startX=null},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')forward();if(e.key==='ArrowRight')backward()});
+render();
+</script>
+</body>
+</html>
